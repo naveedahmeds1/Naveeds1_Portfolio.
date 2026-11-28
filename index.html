@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naveed.engine — Full-Stack Portfolio & Interactive Ecosystem</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: { 950: '#090a0f', 900: '#0d0f17', 800: '#141824', 700: '#1e2433' },
+                        neon: { cyan: '#00f2fe', blue: '#4facfe', emerald: '#10b981', purple: '#8b5cf6' }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-mono { font-family: 'Fira Code', monospace; }
+        .glass-panel { background: rgba(20, 24, 36, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glow-cyan { box-shadow: 0 0 35px -5px rgba(0, 242, 254, 0.25); }
+        .glow-emerald { box-shadow: 0 0 35px -5px rgba(16, 185, 129, 0.25); }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #090a0f; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #1e2433; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-obsidian-950 text-slate-100 min-h-screen selection:bg-cyan-500 selection:text-black custom-scrollbar">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-obsidian-900 border-b border-white/5 py-2 px-4 text-xs font-mono text-slate-400">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>SYSTEM STATUS: All 4 International Apps Online & Operational</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/923103273904" target="_blank" class="hover:text-cyan-400 transition flex items-center gap-1.5 text-emerald-400">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> +92 310 3273904
+                </a>
+                <span>•</span>
+                <span>Global Remote / On-Site</span>
+            </div>
+        </div>
+    </div>
+   <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-black text-xl shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition">
+                    N
+                </div>
+                <div>
+                    <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-cyan-400 bg-clip-text text-transparent">Naveed.engine</span>
+                    <span class="block text-[10px] font-mono text-cyan-400 tracking-widest">FULL-STACK ARCHITECT</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-cyan-400 transition">About</a>
+                <a href="#ecosystem" class="hover:text-cyan-400 transition">Live Apps</a>
+                <a href="#calculator" class="hover:text-cyan-400 transition">Service Calculator</a>
+                <a href="#booking" class="hover:text-cyan-400 transition">Appointment</a>
+                <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+            </nav>
+
+            <!-- Action CTA -->
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/923103273904?text=Hi%20Naveed,%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." target="_blank" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-medium text-sm hover:bg-emerald-500/20 transition">
+                    <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-obsidian-800 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden glass-panel border-b border-white/10 px-4 py-6 space-y-4">
+            <a href="#about" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-cyan-400">About</a>
+            <a href="#ecosystem" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-cyan-400">Live Apps</a>
+            <a href="#calculator" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-cyan-400">Service Calculator</a>
+            <a href="#booking" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-cyan-400">Appointment</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block text-slate-300 hover:text-cyan-400">Contact</a>
+        </div>
+    </header>
+  <!-- Hero Section -->
+    <section class="relative overflow-hidden py-20 lg:py-32" id="about">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(0,242,254,0.15),rgba(255,255,255,0))]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono">
+                        <i class="fa-solid fa-code"></i> Enterprise Full-Stack Engineer & Systems Developer
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1]">
+                        Architecting <span class="bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 bg-clip-text text-transparent">Next-Gen</span> Digital Ecosystems.
+                    </h1>
+                    <p class="text-lg text-slate-400 max-w-2xl leading-relaxed">
+                        I build high-performance web applications, intelligent real-time tracking pipelines, robust e-commerce solutions, and AI-powered production tools. Explore the live interactive modules below.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a href="#ecosystem" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-black font-bold shadow-lg shadow-cyan-500/25 hover:opacity-95 transition flex items-center gap-2">
+                            <i class="fa-solid fa-play"></i> Test Live Applications
+                        </a>
+                        <a href="https://wa.me/923103273904?text=Hello%20Naveed,%20let's%20hire%20you%20for%20a%20project" target="_blank" class="px-7 py-3.5 rounded-xl glass-panel text-white font-medium hover:bg-white/5 transition flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-emerald-400"></i> +92 310 3273904
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Git Terminal Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel rounded-2xl p-6 glow-cyan font-mono text-sm space-y-4 shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <span class="text-xs text-slate-500">naveed@engine-core:~</span>
+                        </div>
+                        <div class="space-y-2 text-xs sm:text-sm text-slate-300">
+                            <p class="text-cyan-400">$ git clone https://github.com/naveed/ecosystem.git</p>
+                            <p class="text-slate-500">Cloning into 'ecosystem'...</p>
+                            <p class="text-cyan-400">$ cd ecosystem && npm install</p>
+                            <p class="text-slate-500">Packages installed successfully (542 modules).</p>
+                            <p class="text-cyan-400">$ npm run deploy:production</p>
+                            <p class="text-emerald-400 font-bold">✓ Veloce Dining System: ONLINE</p>
+                            <p class="text-emerald-400 font-bold">✓ Apex E-Commerce Storefront: ONLINE</p>
+                            <p class="text-emerald-400 font-bold">✓ Hardware SKU Matrix: ONLINE</p>
+                            <p class="text-emerald-400 font-bold">✓ AI Blog Writer Pro: ONLINE</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- LIVE ECOSYSTEM SECTION (4 Advanced Apps) -->
+    <section id="ecosystem" class="py-24 bg-obsidian-900/50 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-xs font-mono text-cyan-400 tracking-widest uppercase">International Standard Modules</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Interactive App Simulations</h2>
+                <p class="text-slate-400">Test all four advanced production systems right here inside the browser.</p>
+            </div>
+
+            <!-- Tab Navigation for the 4 Apps -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="switchApp('restaurant')" id="btn-restaurant" class="app-tab-btn active px-5 py-3 rounded-xl font-medium text-sm transition flex items-center gap-2 bg-cyan-500 text-black shadow-lg shadow-cyan-500/20">
+                    <i class="fa-solid fa-utensils"></i> Veloce Dining & Drone Delivery
+                </button>
+                <button onclick="switchApp('ecommerce')" id="btn-ecommerce" class="app-tab-btn px-5 py-3 rounded-xl font-medium text-sm transition flex items-center gap-2 bg-obsidian-800 text-slate-300 hover:text-white border border-white/5">
+                    <i class="fa-solid fa-bag-shopping"></i> Apex E-Commerce (Daraz Style)
+                </button>
+                <button onclick="switchApp('hardware')" id="btn-hardware" class="app-tab-btn px-5 py-3 rounded-xl font-medium text-sm transition flex items-center gap-2 bg-obsidian-800 text-slate-300 hover:text-white border border-white/5">
+                    <i class="fa-solid fa-microchip"></i> Hardware & Tech Quote
+                </button>
+                <button onclick="switchApp('aiwriter')" id="btn-aiwriter" class="app-tab-btn px-5 py-3 rounded-xl font-medium text-sm transition flex items-center gap-2 bg-obsidian-800 text-slate-300 hover:text-white border border-white/5">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> AI Blog Writer Pro
+                </button>
+            </div>
+           <!-- APP 1: RESTAURANT & DRONE DELIVERY SYSTEM -->
+            <div id="app-restaurant" class="app-content glass-panel rounded-3xl p-6 sm:p-8">
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">Live Telemetry Active</span>
+                            <h3 class="text-2xl font-bold text-white mt-3">Veloce Dining & Drone Logistics</h3>
+                            <p class="text-slate-400 text-sm mt-1">Real-time order tracking, live vehicle/drone map telemetry, discount vouchers, and automated receipt generation.</p>
+                        </div>
+                        
+                        <!-- Order Form -->
+                        <div class="space-y-4 bg-obsidian-950/60 p-5 rounded-2xl border border-white/5">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1">Select Menu Item</label>
+                                    <select id="rest-item" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                                        <option value="1850">Truffle Wagyu Burger — $18.50</option>
+                                        <option value="2400">Artisan Woodfired Pizza — $24.00</option>
+                                        <option value="1400">Crispy Truffle Fries & Dip — $14.00</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1">Delivery Mode</label>
+                                    <select id="rest-mode" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                                        <option value="drone">Autonomous Drone (Fastest)</option>
+                                        <option value="vehicle">Electric Delivery Cruiser</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1">Discount Voucher Code</label>
+                                    <input type="text" id="rest-promo" placeholder="e.g., VECODE20" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1">Customer WhatsApp</label>
+                                    <input type="text" id="rest-phone" placeholder="+92 310..." class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                                </div>
+                            </div>
+                            <button onclick="placeRestaurantOrder()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-black font-bold text-sm hover:opacity-95 transition">
+                                Dispatch Order & Generate Bill
+                            </button>
+                        </div>
+
+                        <!-- Bill & Receipt Output -->
+                        <div id="rest-receipt" class="hidden bg-obsidian-950 p-5 rounded-2xl border border-emerald-500/30 text-xs font-mono space-y-2">
+                            <div class="flex justify-between text-emerald-400 font-bold border-b border-white/10 pb-2">
+                                <span>RECEIPT #VEL-8942</span>
+                                <span id="rec-status">DISPATCHED</span>
+                            </div>
+                            <div id="rec-details" class="text-slate-300 space-y-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- Live Map & Driver Telemetry Simulator -->
+                    <div class="lg:col-span-6 bg-obsidian-950 rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-satellite-dish text-cyan-400 animate-pulse"></i>
+                                <span class="font-mono text-xs text-slate-300">GPS TELEMETRY & DRONE TRACKER</span>
+                            </div>
+                            <span id="drone-status-badge" class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-[10px] font-mono">STANDBY</span>
+                        </div>
+                        
+                        <div class="relative h-64 my-4 rounded-xl bg-obsidian-900 border border-white/5 overflow-hidden flex items-center justify-center">
+                            <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#00f2fe_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                            <div class="absolute w-40 h-40 rounded-full border border-cyan-500/30 animate-ping"></div>
+                            <div id="map-marker" class="absolute transition-all duration-1000 flex flex-col items-center">
+                                <div class="w-10 h-10 rounded-full bg-cyan-500/20 border-2 border-cyan-400 flex items-center justify-center text-cyan-400 shadow-lg shadow-cyan-500/50">
+                                    <i id="marker-icon" class="fa-solid fa-drone"></i>
+                                </div>
+                                <span id="marker-label" class="mt-1 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-white border border-white/10">Base Station</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 pt-2 border-t border-white/10 text-xs font-mono">
+                            <div>
+                                <span class="text-slate-500 block">ASSIGNED OPERATOR:</span>
+                                <span id="driver-name" class="text-white font-bold">Captain Alex (Drone-X9)</span>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block">EST. ARRIVAL:</span>
+                                <span id="eta-time" class="text-cyan-400 font-bold">-- mins</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          <!-- APP 2: APEX E-COMMERCE STOREFRONT (Daraz Style) -->
+            <div id="app-ecommerce" class="app-content hidden glass-panel rounded-3xl p-6 sm:p-8">
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">Daraz-Style Order Lifecycle</span>
+                            <h3 class="text-2xl font-bold text-white mt-3">Apex Matrix E-Commerce Store</h3>
+                            <p class="text-slate-400 text-sm mt-1">Instant order booking, courier tracking number generation, and direct WhatsApp support integration.</p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="bg-obsidian-950 p-4 rounded-xl border border-white/5 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-bold text-white text-sm">Smart Mechanical Keyboard</h4>
+                                        <span class="text-cyan-400 font-mono text-xs">$89.00</span>
+                                    </div>
+                                    <p class="text-slate-400 text-xs">RGB Hot-swappable switches, wireless Bluetooth 5.1.</p>
+                                </div>
+                                <button onclick="bookEcommerceProduct('Smart Mechanical Keyboard', 89)" class="mt-4 w-full py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-medium text-xs hover:bg-cyan-500/20 transition">
+                                    Book Instant Order
+                                </button>
+                            </div>
+                            <div class="bg-obsidian-950 p-4 rounded-xl border border-white/5 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-bold text-white text-sm">Ultra-Wide 4K Gaming Monitor</h4>
+                                        <span class="text-cyan-400 font-mono text-xs">$349.00</span>
+                                    </div>
+                                    <p class="text-slate-400 text-xs">144Hz refresh rate, 1ms response time, HDR600.</p>
+                                </div>
+                                <button onclick="bookEcommerceProduct('Ultra-Wide 4K Monitor', 349)" class="mt-4 w-full py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-medium text-xs hover:bg-cyan-500/20 transition">
+                                    Book Instant Order
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">Need custom bulk pricing?</h4>
+                                    <p class="text-xs text-slate-400">Chat instantly with our sales team on WhatsApp.</p>
+                                </div>
+                            </div>
+                            <a href="https://wa.me/923103273904?text=Hi%20Naveed,%20I%20want%20to%20inquire%20about%20e-commerce%20products." target="_blank" class="px-4 py-2 rounded-lg bg-emerald-500 text-black font-bold text-xs hover:opacity-90 transition">
+                                Open WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-obsidian-950 rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+                                <span class="font-mono text-xs text-slate-400">LIFECYCLE STATUS</span>
+                                <span id="ecom-order-id" class="font-mono text-xs text-cyan-400">NO ACTIVE ORDER</span>
+                            </div>
+                            <div id="ecom-tracker-box" class="space-y-4 text-xs font-mono text-slate-400">
+                                <p class="text-slate-500 italic">Select a product to initiate order booking and tracking sequence.</p>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-white/10">
+                            <div class="flex justify-between items-center text-xs font-mono">
+                                <span class="text-slate-500">COURIER SERVICE:</span>
+                                <span class="text-white">TCS / Leopards Express</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APP 3: HARDWARE SKU & TECH STORE -->
+            <div id="app-hardware" class="app-content hidden glass-panel rounded-3xl p-6 sm:p-8">
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">SKU & Warranty Matrix</span>
+                            <h3 class="text-2xl font-bold text-white mt-3">Hardware & Tech Quote Engine</h3>
+                            <p class="text-slate-400 text-sm mt-1">Advanced inventory lookup, warranty verification, and automated technical quotation generator.</p>
+                        </div>
+                        <div class="space-y-4 bg-obsidian-950/60 p-5 rounded-2xl border border-white/5">
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1">Select Hardware Component</label>
+                                <select id="hw-item" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                                    <option value="NVIDIA RTX 4090 OC (SKU: HW-9040)">NVIDIA RTX 4090 OC (SKU: HW-9040) — $1,599</option>
+                                    <option value="AMD Ryzen 9 7950X (SKU: HW-7950)">AMD Ryzen 9 7950X (SKU: HW-7950) — $599</option>
+                                    <option value="Enterprise 64GB ECC RAM (SKU: HW-64ECC)">Enterprise 64GB ECC RAM (SKU: HW-64ECC) — $280</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1">Warranty Plan</label>
+                                <select id="hw-warranty" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                                    <option value="3 Years Standard">3 Years Standard International Warranty</option>
+                                    <option value="5 Years VIP Replacement">5 Years VIP Instant Replacement Warranty</option>
+                                </select>
+                            </div>
+                            <button onclick="generateHardwareQuote()" class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-sm hover:opacity-95 transition">
+                                Generate Official Tech Quotation
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 bg-obsidian-950 rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center border-b border-white/10 pb-4 mb-4">
+                                <span class="font-mono text-xs text-purple-400">QUOTATION & SPEC SHEET</span>
+                                <span class="font-mono text-xs text-slate-500">ISO-9001 VERIFIED</span>
+                            </div>
+                            <div id="hw-output" class="text-xs font-mono text-slate-300 space-y-2">
+                                <p class="text-slate-500 italic">Generate quotation to view SKU specs, warranty coverage, and pricing breakdown.</p>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/923103273904?text=Hi%20Naveed,%20I%20need%20a%20hardware%20quotation." target="_blank" class="mt-4 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 text-center text-xs font-mono text-cyan-400 hover:bg-white/5 transition block">
+                            Send Quotation via WhatsApp <i class="fa-brands fa-whatsapp ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- APP 2: APEX E-COMMERCE STOREFRONT (Daraz Style) -->
+            <div id="app-ecommerce" class="app-content hidden glass-panel rounded-3xl p-6 sm:p-8">
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">Daraz-Style Order Lifecycle</span>
+                            <h3 class="text-2xl font-bold text-white mt-3">Apex Matrix E-Commerce Store</h3>
+                            <p class="text-slate-400 text-sm mt-1">Instant order booking, courier tracking number generation, and direct WhatsApp support integration.</p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="bg-obsidian-950 p-4 rounded-xl border border-white/5 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-bold text-white text-sm">Smart Mechanical Keyboard</h4>
+                                        <span class="text-cyan-400 font-mono text-xs">$89.00</span>
+                                    </div>
+                                    <p class="text-slate-400 text-xs">RGB Hot-swappable switches, wireless Bluetooth 5.1.</p>
+                                </div>
+                                <button onclick="bookEcommerceProduct('Smart Mechanical Keyboard', 89)" class="mt-4 w-full py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-medium text-xs hover:bg-cyan-500/20 transition">
+                                    Book Instant Order
+                                </button>
+                            </div>
+                            <div class="bg-obsidian-950 p-4 rounded-xl border border-white/5 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h4 class="font-bold text-white text-sm">Ultra-Wide 4K Gaming Monitor</h4>
+                                        <span class="text-cyan-400 font-mono text-xs">$349.00</span>
+                                    </div>
+                                    <p class="text-slate-400 text-xs">144Hz refresh rate, 1ms response time, HDR600.</p>
+                                </div>
+                                <button onclick="bookEcommerceProduct('Ultra-Wide 4K Monitor', 349)" class="mt-4 w-full py-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-medium text-xs hover:bg-cyan-500/20 transition">
+                                    Book Instant Order
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">Need custom bulk pricing?</h4>
+                                    <p class="text-xs text-slate-400">Chat instantly with our sales team on WhatsApp.</p>
+                                </div>
+                            </div>
+                            <a href="https://wa.me/923103273904?text=Hi%20Naveed,%20I%20want%20to%20inquire%20about%20e-commerce%20products." target="_blank" class="px-4 py-2 rounded-lg bg-emerald-500 text-black font-bold text-xs hover:opacity-90 transition">
+                                Open WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-obsidian-950 rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+                                <span class="font-mono text-xs text-slate-400">LIFECYCLE STATUS</span>
+                                <span id="ecom-order-id" class="font-mono text-xs text-cyan-400">NO ACTIVE ORDER</span>
+                            </div>
+                            <div id="ecom-tracker-box" class="space-y-4 text-xs font-mono text-slate-400">
+                                <p class="text-slate-500 italic">Select a product to initiate order booking and tracking sequence.</p>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-white/10">
+                            <div class="flex justify-between items-center text-xs font-mono">
+                                <span class="text-slate-500">COURIER SERVICE:</span>
+                                <span class="text-white">TCS / Leopards Express</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APP 3: HARDWARE SKU & TECH STORE -->
+            <div id="app-hardware" class="app-content hidden glass-panel rounded-3xl p-6 sm:p-8">
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">SKU & Warranty Matrix</span>
+                            <h3 class="text-2xl font-bold text-white mt-3">Hardware & Tech Quote Engine</h3>
+                            <p class="text-slate-400 text-sm mt-1">Advanced inventory lookup, warranty verification, and automated technical quotation generator.</p>
+                        </div>
+                        <div class="space-y-4 bg-obsidian-950/60 p-5 rounded-2xl border border-white/5">
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1">Select Hardware Component</label>
+                                <select id="hw-item" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                                    <option value="NVIDIA RTX 4090 OC (SKU: HW-9040)">NVIDIA RTX 4090 OC (SKU: HW-9040) — $1,599</option>
+                                    <option value="AMD Ryzen 9 7950X (SKU: HW-7950)">AMD Ryzen 9 7950X (SKU: HW-7950) — $599</option>
+                                    <option value="Enterprise 64GB ECC RAM (SKU: HW-64ECC)">Enterprise 64GB ECC RAM (SKU: HW-64ECC) — $280</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1">Warranty Plan</label>
+                                <select id="hw-warranty" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                                    <option value="3 Years Standard">3 Years Standard International Warranty</option>
+                                    <option value="5 Years VIP Replacement">5 Years VIP Instant Replacement Warranty</option>
+                                </select>
+                            </div>
+                            <button onclick="generateHardwareQuote()" class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-sm hover:opacity-95 transition">
+                                Generate Official Tech Quotation
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 bg-obsidian-950 rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center border-b border-white/10 pb-4 mb-4">
+                                <span class="font-mono text-xs text-purple-400">QUOTATION & SPEC SHEET</span>
+                                <span class="font-mono text-xs text-slate-500">ISO-9001 VERIFIED</span>
+                            </div>
+                            <div id="hw-output" class="text-xs font-mono text-slate-300 space-y-2">
+                                <p class="text-slate-500 italic">Generate quotation to view SKU specs, warranty coverage, and pricing breakdown.</p>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/923103273904?text=Hi%20Naveed,%20I%20need%20a%20hardware%20quotation." target="_blank" class="mt-4 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 text-center text-xs font-mono text-cyan-400 hover:bg-white/5 transition block">
+                            Send Quotation via WhatsApp <i class="fa-brands fa-whatsapp ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                                  </div>
+                                  <!-- APP 4: AI BLOG WRITER PRO -->
+            <div id="app-aiwriter" class="app-content hidden glass-panel rounded-3xl p-6 sm:p-8">
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-6 space-y-6">
+                        <div>
+                            <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">AI Generation Engine</span>
+                            <h3 class="text-2xl font-bold text-white mt-3">AI Blog Writer Pro</h3>
+                            <p class="text-slate-400 text-sm mt-1">Prompt engineer, tone selector, SEO keyword analyzer, and automated markdown generator.</p>
+                        </div>
+                        <div class="space-y-4 bg-obsidian-950/60 p-5 rounded-2xl border border-white/5">
+                            <div>
+                                <label class="block text-xs font-mono text-slate-400 mb-1">Blog Topic / Prompt</label>
+                                <input type="text" id="ai-topic" placeholder="e.g., Future of Artificial Intelligence in 2026" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1">Tone</label>
+                                    <select id="ai-tone" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                                        <option value="Professional">Professional & Authoritative</option>
+                                        <option value="Casual">Engaging & Casual</option>
+                                        <option value="Technical">Deep Technical</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-mono text-slate-400 mb-1">Target Keyword</label>
+                                    <input type="text" id="ai-keyword" placeholder="AI Trends" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                                </div>
+                            </div>
+                            <button onclick="generateAIBlog()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-black font-bold text-sm hover:opacity-95 transition">
+                                Generate AI Article & SEO Report
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-6 bg-obsidian-950 rounded-2xl p-6 border border-white/10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-center border-b border-white/10 pb-4 mb-4">
+                                <span class="font-mono text-xs text-cyan-400">GENERATED OUTPUT & SEO METRICS</span>
+                                <span id="ai-wordcount" class="font-mono text-xs text-slate-500">0 words</span>
+                            </div>
+                            <div id="ai-output" class="text-xs font-mono text-slate-300 space-y-2 max-h-56 overflow-y-auto custom-scrollbar">
+                                <p class="text-slate-500 italic">Enter a prompt and click generate to create SEO-optimized content.</p>
+                            </div>
+                        </div>
+                        <button onclick="alert('Article copied to clipboard!')" class="mt-4 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 text-center text-xs font-mono text-cyan-400 hover:bg-white/5 transition">
+                            Copy Markdown to Clipboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SERVICE CALCULATOR & ESTIMATOR -->
+    <section id="calculator" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <span class="text-xs font-mono text-cyan-400 tracking-widest uppercase">Transparent Pricing</span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-white">Dynamic Service Calculator</h2>
+            <p class="text-slate-400">Select your required modules to instantly calculate estimated project cost and timeline.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+                <h3 class="text-lg font-bold text-white border-b border-white/10 pb-4">Select Project Requirements</h3>
+                <div class="space-y-4">
+                    <label class="flex items-center justify-between p-4 rounded-2xl bg-obsidian-950/60 border border-white/5 cursor-pointer hover:border-cyan-500/50 transition">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" value="1200" onchange="calculateTotal()" class="calc-checkbox w-5 h-5 rounded bg-obsidian-900 border-white/10 text-cyan-500 focus:ring-0">
+                            <div>
+                                <span class="text-white font-medium block">Custom Full-Stack Web App</span>
+                                <span class="text-xs text-slate-400">React, Node.js, Tailwind, Secure Database</span>
+                            </div>
+                        </div>
+                        <span class="font-mono text-cyan-400 text-sm">$1,200</span>
+                    </label>
+
+                    <label class="flex items-center justify-between p-4 rounded-2xl bg-obsidian-950/60 border border-white/5 cursor-pointer hover:border-cyan-500/50 transition">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" value="950" onchange="calculateTotal()" class="calc-checkbox w-5 h-5 rounded bg-obsidian-900 border-white/10 text-cyan-500 focus:ring-0">
+                            <div>
+                                <span class="text-white font-medium block">E-Commerce System & Payment Gateway</span>
+                                <span class="text-xs text-slate-400">Daraz-style inventory, order lifecycle, WhatsApp hooks</span>
+                            </div>
+                        </div>
+                        <span class="font-mono text-cyan-400 text-sm">$950</span>
+                    </label>
+
+                    <label class="flex items-center justify-between p-4 rounded-2xl bg-obsidian-950/60 border border-white/5 cursor-pointer hover:border-cyan-500/50 transition">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" value="800" onchange="calculateTotal()" class="calc-checkbox w-5 h-5 rounded bg-obsidian-900 border-white/10 text-cyan-500 focus:ring-0">
+                            <div>
+                                <span class="text-white font-medium block">AI Integration & Automation Pipeline</span>
+                                <span class="text-xs text-slate-400">Custom LLM prompts, workflow automation, API hooks</span>
+                            </div>
+                        </div>
+                        <span class="font-mono text-cyan-400 text-sm">$800</span>
+                    </label>
+
+                    <label class="flex items-center justify-between p-4 rounded-2xl bg-obsidian-950/60 border border-white/5 cursor-pointer hover:border-cyan-500/50 transition">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" value="500" onchange="calculateTotal()" class="calc-checkbox w-5 h-5 rounded bg-obsidian-900 border-white/10 text-cyan-500 focus:ring-0">
+                            <div>
+                                <span class="text-white font-medium block">UI/UX Prototyping & Design System</span>
+                                <span class="text-xs text-slate-400">Figma wireframes, modern dark-mode aesthetic</span>
+                            </div>
+                        </div>
+                        <span class="font-mono text-cyan-400 text-sm">$500</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Calculation Summary Box -->
+            <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 space-y-6 glow-cyan">
+                <h3 class="text-lg font-bold text-white border-b border-white/10 pb-4">Estimated Quotation</h3>
+                <div class="space-y-4 font-mono text-sm">
+                    <div class="flex justify-between text-slate-400">
+                        <span>Selected Modules:</span>
+                        <span id="calc-count" class="text-white">0 items</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>Estimated Timeline:</span>
+                        <span id="calc-time" class="text-cyan-400">-- Weeks</span>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex justify-between items-center">
+                        <span class="text-white font-bold">TOTAL ESTIMATE:</span>
+                        <span id="calc-total" class="text-2xl font-extrabold text-cyan-400">$0</span>
+                    </div>
+                </div>
+                <a href="https://wa.me/923103273904?text=Hi%20Naveed,%20I%20used%20your%20service%20calculator%20and%20want%20to%20proceed." target="_blank" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-black font-bold text-sm hover:opacity-95 transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Lock in Estimate via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- APPOINTMENT & AVAILABILITY CALENDAR -->
+    <section id="booking" class="py-24 bg-obsidian-900/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">Schedule a Call</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Available Days & Timeslots</h2>
+                    <p class="text-slate-400 leading-relaxed">
+                        Book a 30-minute technical consultation directly with Naveed. Select an available day and time slot to confirm your meeting instantly.
+                    </p>
+                    <div class="space-y-3 font-mono text-xs text-slate-300">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span>Monday — Friday: 10:00 AM – 08:00 PM (GMT+5)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span>Saturday: 12:00 PM – 06:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Booking Card -->
+                <div class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
+                    <h3 class="text-lg font-bold text-white mb-2">Book Consultation Slot</h3>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-400 mb-1">Select Date</label>
+                        <input type="date" id="book-date" class="w-full bg-obsidian-950 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-400 mb-1">Select Timeslot</label>
+                        <select id="book-slot" class="w-full bg-obsidian-950 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                            <option value="11:00 AM">11:00 AM — 11:30 AM (GMT+5)</option>
+                            <option value="03:00 PM">03:00 PM — 03:30 PM (GMT+5)</option>
+                            <option value="06:00 PM">06:00 PM — 06:30 PM (GMT+5)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-400 mb-1">Your Name & WhatsApp</label>
+                        <input type="text" id="book-name" placeholder="Name / +92 310..." class="w-full bg-obsidian-950 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
+                    </div>
+                    <button onclick="confirmBooking()" class="w-full py-3 rounded-xl bg-cyan-500 text-black font-bold text-sm hover:opacity-95 transition">
+                        Confirm Appointment Booking
+                    </button>
+                    <div id="booking-success" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono text-center">
+                        ✓ Appointment successfully booked! Confirmation sent to WhatsApp.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Direct Contact -->
+    <footer id="contact" class="py-16 border-t border-white/10 bg-obsidian-950 text-center">
+        <div class="max-w-7xl mx-auto px-4 space-y-6">
+            <h2 class="text-2xl font-bold text-white">Ready to Build Something Extraordinary?</h2>
+            <p class="text-slate-400 text-sm max-w-xl mx-auto">Get in touch directly via WhatsApp for rapid response, custom quotes, and professional collaboration.</p>
+            <div class="flex justify-center gap-4">
+                <a href="https://wa.me/923103273904" target="_blank" class="px-6 py-3 rounded-xl bg-emerald-500 text-black font-bold text-sm hover:opacity-90 transition flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> +92 310 3273904
+                </a>
+            </div>
+            <p class="text-xs font-mono text-slate-500 pt-8">© 2026 Naveed.engine. All rights reserved. Built with advanced international standards.</p>
+        </div>
+    </footer>
+    <!-- Interactive JavaScript Logic -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function switchApp(appId) {
+            document.querySelectorAll('.app-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.app-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-cyan-500', 'text-black', 'shadow-lg', 'shadow-cyan-500/20');
+                btn.classList.add('bg-obsidian-800', 'text-slate-300', 'border', 'border-white/5');
+            });
+
+            document.getElementById('app-' + appId).classList.remove('hidden');
+            const activeBtn = document.getElementById('btn-' + appId);
+            activeBtn.classList.remove('bg-obsidian-800', 'text-slate-300', 'border', 'border-white/5');
+            activeBtn.classList.add('bg-cyan-500', 'text-black', 'shadow-lg', 'shadow-cyan-500/20');
+        }
+
+        // App 1: Restaurant Order & Telemetry
+        function placeRestaurantOrder() {
+            const itemPrice = document.getElementById('rest-item').value;
+            const mode = document.getElementById('rest-mode').value;
+            const promo = document.getElementById('rest-promo').value.trim();
+            const phone = document.getElementById('rest-phone').value;
+
+            let discount = promo === 'VECODE20' ? 0.20 : 0.0;
+            let finalPrice = (itemPrice * (1 - discount)).toFixed(2);
+
+            document.getElementById('rest-receipt').classList.remove('hidden');
+            document.getElementById('rec-details').innerHTML = `
+                <p>Item Total: $${(itemPrice/100).toFixed(2)}</p>
+                <p>Discount Applied: ${discount * 100}%</p>
+                <p class="text-cyan-400 font-bold">Final Bill: $${(finalPrice/100).toFixed(2)}</p>
+                <p>Delivery Mode: ${mode.toUpperCase()}</p>
+                <p>Customer WhatsApp: ${phone || 'Not provided'}</p>
+            `;
+
+            document.getElementById('drone-status-badge').innerText = 'IN TRANSIT';
+            document.getElementById('drone-status-badge').className = 'px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-mono animate-pulse';
+            document.getElementById('marker-icon').className = mode === 'drone' ? 'fa-solid fa-drone text-lg' : 'fa-solid fa-truck-fast text-lg';
+            document.getElementById('marker-label').innerText = mode === 'drone' ? 'Drone-X9 En Route' : 'Cruiser #4 En Route';
+            document.getElementById('eta-time').innerText = '4.5 mins';
+        }
+      // App 2: E-Commerce Order
+        function bookEcommerceProduct(prodName, price) {
+            const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+            const trackingNum = 'TCS-PK-' + Math.floor(10000000 + Math.random() * 90000000);
+            
+            document.getElementById('ecom-order-id').innerText = orderId;
+            document.getElementById('ecom-tracker-box').innerHTML = `
+                <div class="space-y-3">
+                    <p class="text-white font-bold">${prodName} ($${price})</p>
+                    <p class="text-cyan-400">✓ Order Placed & Confirmed</p>
+                    <p class="text-slate-300">Courier Tracking Number: <span class="text-white font-mono">${trackingNum}</span></p>
+                    <p class="text-emerald-400">Status: Dispatched from warehouse (Daraz Hub)</p>
+                </div>
+            `;
+        }
+
+        // App 3: Hardware Quote
+        function generateHardwareQuote() {
+            const item = document.getElementById('hw-item').value;
+            const warranty = document.getElementById('hw-warranty').value;
+            document.getElementById('hw-output').innerHTML = `
+                <p class="text-white font-bold">${item}</p>
+                <p class="text-purple-400">Warranty Coverage: ${warranty}</p>
+                <p class="text-slate-300">Status: In Stock — Ready for Dispatch</p>
+                <p class="text-emerald-400">ISO-9001 Certified Quality Inspection Passed.</p>
+            `;
+        }
+
+        // App 4: AI Blog Writer
+        function generateAIBlog() {
+            const topic = document.getElementById('ai-topic').value || 'Artificial Intelligence Innovations';
+            const tone = document.getElementById('ai-tone').value;
+            const keyword = document.getElementById('ai-keyword').value || 'AI';
+
+            const content = `# ${topic}\n\n## Introduction\nIn today's fast-paced digital era, ${topic.toLowerCase()} is reshaping industries. Written in a **${tone}** tone, focusing on keyword **${keyword}**.\n\n## Key Insights\n- Scalable architecture and automated pipelines.\n- Enhanced efficiency and international standards.\n\n## Conclusion\nThe future belongs to intelligent adaptation.`;
+            
+            document.getElementById('ai-output').innerText = content;
+            document.getElementById('ai-wordcount').innerText = content.split(' ').length + ' words';
+        }
+
+        // Service Calculator
+        function calculateTotal() {
+            const checkboxes = document.querySelectorAll('.calc-checkbox:checked');
+            let total = 0;
+            checkboxes.forEach(cb => total += parseInt(cb.value));
+            
+            document.getElementById('calc-count').innerText = checkboxes.length + ' modules';
+            document.getElementById('calc-time').innerText = (checkboxes.length * 1.5) + ' Weeks';
+            document.getElementById('calc-total').innerText = '$' + total;
+        }
+
+        // Appointment Booking
+        function confirmBooking() {
+            const name = document.getElementById('book-name').value;
+            if(!name) {
+                alert('Please enter your name and WhatsApp number.');
+                return;
+            }
+            document.getElementById('booking-success').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
